@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feliz Aniversário, Gabi!</title>
+  <style>
+    :root{
+      --bg1:#FFDEE9; /* pink */
+      --bg2:#B5FFFC; /* light cyan */
+      --card:#ffffff;
+      --accent:#FF6B6B;
+      --shadow: 0 10px 30px rgba(0,0,0,0.12);
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      padding:28px;
+      width:min(720px,95vw);
+      box-shadow:var(--shadow);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:clamp(28px,5vw,44px);
+      color:#333;
+      letter-spacing:0.5px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:#555;
+      font-size:clamp(14px,2.2vw,18px);
+    }
+    .emoji{
+      font-size:48px;
+      display:inline-block;
+      transform-origin:50% 50%;
+      animation: pop 1.2s ease-in-out infinite;
+    }
+    @keyframes pop{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.15)}
+    }
+    .btn{
+      display:inline-block;
+      margin-top:10px;
+      padding:10px 18px;
+      border-radius:10px;
+      text-decoration:none;
+      background:linear-gradient(90deg,var(--accent),#FF9F80);
+      color:white;
+      font-weight:600;
+      box-shadow:0 6px 16px rgba(255,107,107,0.28);
+    }
+    /* confetti */
+    .confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .confetti i{position:absolute;display:block;width:10px;height:14px;border-radius:2px;opacity:0.9;transform-origin:center;}
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Mensagem de aniversário para Gabi">
+    <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:8px;">
+      <div class="emoji" aria-hidden>🎉</div>
+      <h1>Feliz aniversário, Gabi!</h1>
+    </div>
+
+    <p class="lead">Que seu dia seja repleto de alegria, abraços calorosos e momentos inesquecíveis. Você merece todo carinho e felicidade hoje e sempre.</p>
+
+    <p style="margin:0;font-weight:600;color:#333;">Com carinho, <br> — <em>Quem te deseja</em></p>
+
+    <a class="btn" href="#" id="btnSurpresa">Surpresa!</a>
+
+    <div class="confetti" id="confettiArea" aria-hidden></div>
+  </div>
+
+  <script>
+    // simples confete gerado na hora (sem bibliotecas)
+    const confettiArea = document.getElementById('confettiArea');
+    const btn = document.getElementById('btnSurpresa');
+
+    function makeConfetti(){
+      // cria 40 pedaços
+      for(let i=0;i<40;i++){
+        const el = document.createElement('i');
+        const size = Math.random()*12 + 6;
+        el.style.width = size + 'px';
+        el.style.height = (size*1.2) + 'px';
+        el.style.left = (Math.random()*100) + '%';
+        el.style.top = '-10%';
+        el.style.background = `hsl(${Math.random()*360} 80% 60%)`;
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        el.style.opacity = Math.random()*0.9 + 0.3;
+        el.style.animation = `fall ${3 + Math.random()*2}s cubic-bezier(.2,.7,.2,1) forwards`;
+        el.style.zIndex = 10;
+        confettiArea.appendChild(el);
+        // remove depois de animar
+        el.addEventListener('animationend', ()=> el.remove());
+      }
+    }
+
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      makeConfetti();
+      // pequena mudança de texto
+      btn.textContent = '🎊 Aproveite!';
+      setTimeout(()=> btn.textContent = 'Surpresa!',3000);
+    });
+
+    // animação keyframes adicionada dinamicamente para compatibilidade
+    const style = document.createElement('style');
+    style.textContent = `@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(120vh) rotate(360deg);opacity:0.9}}`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
